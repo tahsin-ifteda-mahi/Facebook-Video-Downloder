@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FB Video Downloader</title>
+    <style>
+        body {
+            background-color: #000a0a;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle, #002222 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .container {
+            text-align: center;
+            width: 95%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #b3ffcc;
+            text-shadow: 0 0 10px #2ecc71;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .status {
+            font-size: 10px;
+            color: #2ecc71;
+            letter-spacing: 1px;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        .downloader-box {
+            border: 2px solid #1a5c3d;
+            padding: 30px;
+            width: 100%;
+            box-sizing: border-box;
+            background: rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 15px rgba(46, 204, 113, 0.2);
+        }
+
+        .input-group {
+            border: 1px solid #2ecc71;
+            background: rgba(0, 20, 10, 0.8);
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            background: transparent;
+            border: none;
+            color: #fff;
+            width: 100%;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input::placeholder {
+            color: #aaa;
+            font-style: italic;
+        }
+
+        .extract-btn {
+            background: linear-gradient(to bottom, #2ecc71, #1a5c3d);
+            border: none;
+            width: 100%;
+            padding: 15px;
+            color: #000;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 10px #2ecc71;
+            transition: 0.3s;
+        }
+
+        .extract-btn:disabled {
+            background: #444;
+            color: #888;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .extract-btn:active { transform: scale(0.98); }
+
+        .architect {
+            margin-top: 40px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #5dade2;
+        }
+
+        .name {
+            font-size: 22px; 
+            font-weight: bold;
+            font-style: italic;
+            margin: 5px 0;
+            animation: colorShift 2s linear infinite; 
+        }
+
+        @keyframes colorShift {
+            0% { color: #ff3333; text-shadow: 0 0 8px #ff3333; }
+            33% { color: #33ff33; text-shadow: 0 0 8px #33ff33; }
+            66% { color: #33aaff; text-shadow: 0 0 8px #33aaff; }
+            100% { color: #ff3333; text-shadow: 0 0 8px #ff3333; }
+        }
+
+        .id-tag {
+            font-size: 11px;
+            color: #566573;
+            margin-bottom: 20px;
+        }
+
+        .page-footer {
+            border-top: 1px solid rgba(46, 204, 113, 0.1);
+            padding: 20px 0;
+            font-size: 11px;
+            color: #566573;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .page-footer a { color: #3498db; text-decoration: none; font-weight: bold; }
+
+        /* Download options */
+        .download-options {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .option-btn {
+            background: linear-gradient(to bottom, #2ecc71, #1a5c3d);
+            border: none;
+            padding: 12px 20px;
+            color: #000;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 4px;
+            flex: 1 0 auto;
+            max-width: 140px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: 0.2s;
+            box-shadow: 0 0 8px rgba(46,204,113,0.5);
+        }
+
+        .option-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 12px #2ecc71;
+        }
+
+        .option-btn.audio-btn {
+            background: linear-gradient(to bottom, #f39c12, #b86d0e);
+            box-shadow: 0 0 8px #f39c12;
+        }
+
+        .option-btn.audio-btn:hover {
+            box-shadow: 0 0 12px #f39c12;
+        }
+
+        .note {
+            font-size: 10px;
+            color: #aaa;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="header">
+                <span>[</span> <span>FB_VIDEO_DOWNLOADER</span> <span>]</span>
+            </div>
+            <div class="status" id="status-text">STATUS: SECURE_CONNECTION_ESTABLISHED</div>
+
+            <div class="downloader-box">
+                <div class="input-group">
+                    <span style="color:#2ecc71; margin-right:10px;">&gt;</span>
+                    <input type="text" id="videoLink" placeholder="Paste Facebook video link here ...">
+                </div>
+                
+                <button class="extract-btn" id="dl-btn" onclick="extractData()">
+                    <span id="btn-icon">⚡</span> <span id="btn-text">EXTRACT DATA</span>
+                </button>
+
+                <!-- Download options will appear here -->
+                <div id="downloadOptions" class="download-options" style="display: none;"></div>
+                <div id="infoNote" class="note" style="display: none;">Click buttons to download. If download doesn't start, right-click and "Save link as".</div>
+            </div>
+
+            <div class="architect">SYSTEM ARCHITECT</div>
+            <div class="name">Tashin Ifteda Mahi</div>
+            <div class="id-tag">ID: DF_TASHIN // 2026</div>
+        </div>
+
+        <div class="page-footer">
+            <div>Developer Contact: <a href="https://t.me/codevx_tashin" target="_blank">@codevx_tashin</a></div>
+            <div style="margin-top:5px;">© 2026. All Rights Reserved.</div>
+        </div>
+    </div>
+
+    <script>
+        async function extractData() {
+            const linkInput = document.getElementById('videoLink');
+            const btnText = document.getElementById('btn-text');
+            const btnIcon = document.getElementById('btn-icon');
+            const dlBtn = document.getElementById('dl-btn');
+            const statusText = document.getElementById('status-text');
+            const optionsDiv = document.getElementById('downloadOptions');
+            const infoNote = document.getElementById('infoNote');
+
+            const url = linkInput.value.trim();
+
+            if (url === "") {
+                alert("Please enter a Facebook video link!");
+                return;
+            }
+
+            // Hide previous options
+            optionsDiv.style.display = 'none';
+            optionsDiv.innerHTML = '';
+            infoNote.style.display = 'none';
+
+            // Update UI to loading state
+            dlBtn.disabled = true;
+            btnText.innerText = "EXTRACTING...";
+            btnIcon.innerText = "⏳";
+            statusText.innerText = "STATUS: EXTRACTING_DATA_FROM_SERVER...";
+
+            try {
+                // API Call
+                const apiUrl = `https://www.gajarbotol.site/Tech_master/api/fbvideodl.php?url=${encodeURIComponent(url)}`;
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                if (data.status && data.download_links) {
+                    // Success: populate download options
+                    const links = data.download_links;
+
+                    // Helper to create download button
+                    const createButton = (text, url, quality, isAudio = false) => {
+                        const btn = document.createElement('a');
+                        btn.href = url;
+                        btn.download = `fb_video_${quality}.mp4`; // filename suggestion
+                        btn.className = `option-btn ${isAudio ? 'audio-btn' : ''}`;
+                        btn.innerText = text;
+                        btn.target = '_self'; // stays in same tab, but download attribute should trigger download
+                        return btn;
+                    };
+
+                    if (links.hd) optionsDiv.appendChild(createButton('HD Video', links.hd, 'hd'));
+                    if (links.sd) optionsDiv.appendChild(createButton('SD Video', links.sd, 'sd'));
+                    if (links.audio) optionsDiv.appendChild(createButton('Audio Only', links.audio, 'audio', true));
+
+                    optionsDiv.style.display = 'flex';
+                    infoNote.style.display = 'block';
+
+                    btnText.innerText = "EXTRACT AGAIN";
+                    btnIcon.innerText = "⚡";
+                    statusText.innerText = "STATUS: EXTRACTION_SUCCESSFUL";
+                } else {
+                    throw new Error("Invalid response from server");
+                }
+
+            } catch (error) {
+                alert("Sorry, could not extract the video. Please check the link and try again.");
+                btnText.innerText = "TRY AGAIN";
+                btnIcon.innerText = "❌";
+                statusText.innerText = "STATUS: EXTRACTION_FAILED";
+            } finally {
+                dlBtn.disabled = false;
+            }
+        }
+    </script>
+
+</body>
+  </html>
